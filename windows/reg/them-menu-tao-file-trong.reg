@@ -1,0 +1,6 @@
+Windows Registry Editor Version 5.00
+[HKEY_CLASSES_ROOT\Directory\Background\shell\NewBlankFile]
+@="New Blank File"
+"Icon"="imageres.dll,-2"
+[HKEY_CLASSES_ROOT\Directory\Background\shell\NewBlankFile\command]
+@="cmd.exe /c type nul > \"%V\\new-file\""

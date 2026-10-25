@@ -1,0 +1,11 @@
+Windows Registry Editor Version 5.00
+[HKEY_CLASSES_ROOT\Directory\shell\WipeFolder]
+@="Wipe Folder Contents"
+"Icon"="shell32.dll,-240"
+[HKEY_CLASSES_ROOT\Directory\shell\WipeFolder\command]
+@="powershell.exe -NoProfile -Command \"if ((Read-Host 'Ban co chac chan muon xoa sach noi dung trong ''%1''? (y/n)') -eq 'y') { Get-ChildItem -LiteralPath '%1' -Force | Remove-Item -Recurse -Force }\""
+[HKEY_CLASSES_ROOT\Directory\Background\shell\WipeFolder]
+@="Wipe Folder Contents"
+"Icon"="shell32.dll,-240"
+[HKEY_CLASSES_ROOT\Directory\Background\shell\WipeFolder\command]
+@="powershell.exe -NoProfile -Command \"if ((Read-Host 'Ban co chac chan muon xoa sach noi dung trong ''%V''? (y/n)') -eq 'y') { Get-ChildItem -LiteralPath '%V' -Force | Remove-Item -Recurse -Force }\""

@@ -1,0 +1,21 @@
+Windows Registry Editor Version 5.00
+[HKEY_CLASSES_ROOT\*\shell\CreateDesktopShortcut]
+@="Create Desktop Shortcut"
+"Icon"="imageres.dll,-103"
+[HKEY_CLASSES_ROOT\*\shell\CreateDesktopShortcut\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -Command \"$s=(New-Object -COM WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop') + '\\' + [IO.Path]::GetFileNameWithoutExtension('%1') + '.lnk');$s.TargetPath='%1';$s.Save()\""
+[HKEY_CLASSES_ROOT\Directory\shell\CreateDesktopShortcut]
+@="Create Desktop Shortcut"
+"Icon"="imageres.dll,-103"
+[HKEY_CLASSES_ROOT\Directory\shell\CreateDesktopShortcut\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -Command \"$s=(New-Object -COM WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop') + '\\' + [IO.Path]::GetFileName('%1') + '.lnk');$s.TargetPath='%1';$s.Save()\""
+[HKEY_CLASSES_ROOT\*\shell\CreateStartMenuShortcut]
+@="Create Start Menu Shortcut"
+"Icon"="imageres.dll,-114"
+[HKEY_CLASSES_ROOT\*\shell\CreateStartMenuShortcut\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -Command \"$s=(New-Object -COM WScript.Shell).CreateShortcut([Environment]::GetFolderPath('StartMenu') + '\\Programs\\' + [IO.Path]::GetFileNameWithoutExtension('%1') + '.lnk');$s.TargetPath='%1';$s.Save()\""
+[HKEY_CLASSES_ROOT\Directory\shell\CreateStartMenuShortcut]
+@="Create Start Menu Shortcut"
+"Icon"="imageres.dll,-114"
+[HKEY_CLASSES_ROOT\Directory\shell\CreateStartMenuShortcut\command]
+@="powershell.exe -NoProfile -WindowStyle Hidden -Command \"$s=(New-Object -COM WScript.Shell).CreateShortcut([Environment]::GetFolderPath('StartMenu') + '\\Programs\\' + [IO.Path]::GetFileName('%1') + '.lnk');$s.TargetPath='%1';$s.Save()\""
