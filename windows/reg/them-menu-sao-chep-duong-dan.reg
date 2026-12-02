@@ -3,14 +3,14 @@ Windows Registry Editor Version 5.00
 @="Copy Clean Path"
 "Icon"="imageres.dll,-5302"
 [HKEY_CLASSES_ROOT\*\shell\CopyCleanPath\command]
-@="cmd.exe /c echo %1|clip"
+@="cmd.exe /c set /p=\"%1\" <nul | clip"
 [HKEY_CLASSES_ROOT\Directory\shell\CopyCleanPath]
 @="Copy Clean Path"
 "Icon"="imageres.dll,-5302"
 [HKEY_CLASSES_ROOT\Directory\shell\CopyCleanPath\command]
-@="cmd.exe /c echo %1|clip"
+@="cmd.exe /c set /p=\"%1\" <nul | clip"
 [HKEY_CLASSES_ROOT\Directory\Background\shell\CopyCleanPath]
 @="Copy Clean Path"
 "Icon"="imageres.dll,-5302"
 [HKEY_CLASSES_ROOT\Directory\Background\shell\CopyCleanPath\command]
-@="cmd.exe /c echo %V|clip"
+@="cmd.exe /c set /p=\"%V\" <nul | clip"

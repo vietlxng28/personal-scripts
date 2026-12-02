@@ -26,7 +26,7 @@ if [ -z "$(git config user.email)" ]; then
     echo "==> Chua co user.email, thiet lap mac dinh: an-danh@example.com"
     git config user.email "an-danh@example.com"
 fi
-COMMIT_MSG="${1:-chore: sync by script}"
+COMMIT_MSG="${1:-x: sync by script}"
 if [ -n "$(git status --porcelain)" ]; then
     echo "==> Phat hien thay doi cuc bo, dang tao commit: '$COMMIT_MSG'..."
     git add -A
