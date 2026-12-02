@@ -37,6 +37,71 @@ for %%k in (!bIdx!) do (
     set "profileRoot=!bProf_%%k!"
     set "defaultShortcutName=!bDef_%%k!"
 )
+
+set "baseProfileDir=%LocalAppData%\!profileRoot!"
+set "pCount=0"
+if exist "!baseProfileDir!\" (
+    for /d %%D in ("!baseProfileDir!\*") do (
+        set /a "pCount+=1"
+        set "pName_!pCount!=%%~nxD"
+    )
+)
+
+echo -------------------------------------------
+echo Chon che do Profile (co lap Session ^& Cookie):
+echo   1. Tao Profile moi (mac dinh)
+echo   2. Dung Profile san co
+echo   3. Khong co lap (dung Profile mac dinh cua trinh duyet)
+set "profMode=1"
+set /p "profMode=Nhap lua chon (1-3, mac dinh: 1): "
+if defined profMode set "profMode=!profMode:"=!"
+if not "!profMode!"=="1" if not "!profMode!"=="2" if not "!profMode!"=="3" (
+    echo Canh bao: Lua chon khong hop le. Su dung mac dinh: 1
+    set "profMode=1"
+)
+
+if "!profMode!"=="2" (
+    if !pCount! equ 0 (
+        echo Canh bao: Chua co Profile san co nao. Chuyen sang tao Profile moi...
+        set "profMode=1"
+    ) else (
+        echo Danh sach Profile san co:
+        for /l %%i in (1,1,!pCount!) do (
+            echo   %%i. !pName_%%i!
+        )
+        set "pIdx=1"
+        set /p "pIdx=Chon Profile (1-!pCount!, mac dinh: 1): "
+        if defined pIdx set "pIdx=!pIdx:"=!"
+        set "validPIdx="
+        for /l %%i in (1,1,!pCount!) do (
+            if "!pIdx!"=="%%i" set "validPIdx=%%i"
+        )
+        if not defined validPIdx (
+            echo Canh bao: Lua chon khong hop le. Su dung mac dinh: !pName_1!
+            set "pIdx=1"
+        ) else (
+            set "pIdx=!validPIdx!"
+        )
+        for %%k in (!pIdx!) do set "selectedProfile=!pName_%%k!"
+        set "profileDir=!baseProfileDir!\!selectedProfile!"
+    )
+)
+
+if "!profMode!"=="1" (
+    set /a "nextIdx=pCount+1"
+    set "newProfileName="
+    set /p "newProfileName=Nhap ten Profile moi (mac dinh: Profile_!nextIdx!): "
+    if defined newProfileName set "newProfileName=!newProfileName:"=!"
+    if "!newProfileName!"=="" set "newProfileName=Profile_!nextIdx!"
+    set "profileDir=!baseProfileDir!\!newProfileName!"
+    if not exist "!profileDir!" mkdir "!profileDir!"
+)
+
+if "!profMode!"=="3" (
+    set "profileDir="
+)
+echo -------------------------------------------
+
 set "url="
 set /p "url=Nhap URL website (vi du: https://google.com): "
 if defined url set "url=!url:"=!"
@@ -50,7 +115,9 @@ if /i not "!url:~0,8!"=="https://" (
         set "url=https://!url!"
     )
 )
+set "shortcutName="
 set /p "shortcutName=Nhap ten Shortcut (mac dinh: !defaultShortcutName!): "
+if defined shortcutName set "shortcutName=!shortcutName:"=!"
 if "!shortcutName!"=="" (
     set "shortcutName=!defaultShortcutName!"
     echo Canh bao: Khong nhap ten. Su dung ten mac dinh: '!shortcutName!'
@@ -67,16 +134,13 @@ if "!saveLocation!"=="2" (
     set "shortcutPath=%~dp0!shortcutName!.lnk"
     set "needElevate=0"
 )
-set "useProfile=Y"
-set /p "useProfile=Co muon tao Profile doc lap (co lap Session & Cookie) khong? (Y/N, mac dinh: Y): "
-if /i "!useProfile!"=="N" (
-    set "arguments=--app=!url!"
-    set "profileDir="
-) else (
-    set "profileDir=%LocalAppData%\!profileRoot!\!shortcutName!"
-    if not exist "!profileDir!" mkdir "!profileDir!"
+
+if defined profileDir (
     set "arguments=--app=!url! --user-data-dir="!profileDir!""
+) else (
+    set "arguments=--app=!url!"
 )
+
 set "iconLocation=!browserPath!,0"
 set "iconPath="
 set /p "iconPath=Nhap duong dan file .ico (bo trong de dung icon mac dinh): "
@@ -97,7 +161,7 @@ powershell -NoProfile -Command "$p=[Convert]::ToBase64String([Text.Encoding]::UT
 if %errorlevel% equ 0 (
     echo -------------------------------------------
     if defined profileDir (
-        echo THANH CONG: Da tao loi tat va Profile doc lap.
+        echo THANH CONG: Da tao loi tat va gan Profile doc lap.
         echo Trinh duyet: !browserName!
         echo Vi tri Shortcut: !shortcutPath!
         echo Vi tri Data Profile: !profileDir!
