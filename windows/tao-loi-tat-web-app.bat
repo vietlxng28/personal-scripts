@@ -37,7 +37,6 @@ for %%k in (!bIdx!) do (
     set "profileRoot=!bProf_%%k!"
     set "defaultShortcutName=!bDef_%%k!"
 )
-
 set "baseProfileDir=%LocalAppData%\!profileRoot!"
 set "pCount=0"
 if exist "!baseProfileDir!\" (
@@ -46,7 +45,6 @@ if exist "!baseProfileDir!\" (
         set "pName_!pCount!=%%~nxD"
     )
 )
-
 echo -------------------------------------------
 echo Chon che do Profile (co lap Session ^& Cookie):
 echo   1. Tao Profile moi (mac dinh)
@@ -59,7 +57,6 @@ if not "!profMode!"=="1" if not "!profMode!"=="2" if not "!profMode!"=="3" (
     echo Canh bao: Lua chon khong hop le. Su dung mac dinh: 1
     set "profMode=1"
 )
-
 if "!profMode!"=="2" (
     if !pCount! equ 0 (
         echo Canh bao: Chua co Profile san co nao. Chuyen sang tao Profile moi...
@@ -86,7 +83,6 @@ if "!profMode!"=="2" (
         set "profileDir=!baseProfileDir!\!selectedProfile!"
     )
 )
-
 if "!profMode!"=="1" (
     set /a "nextIdx=pCount+1"
     set "newProfileName="
@@ -96,12 +92,10 @@ if "!profMode!"=="1" (
     set "profileDir=!baseProfileDir!\!newProfileName!"
     if not exist "!profileDir!" mkdir "!profileDir!"
 )
-
 if "!profMode!"=="3" (
     set "profileDir="
 )
 echo -------------------------------------------
-
 set "url="
 set /p "url=Nhap URL website (vi du: https://google.com): "
 if defined url set "url=!url:"=!"
@@ -134,13 +128,11 @@ if "!saveLocation!"=="2" (
     set "shortcutPath=%~dp0!shortcutName!.lnk"
     set "needElevate=0"
 )
-
 if defined profileDir (
     set "arguments=--app=!url! --user-data-dir="!profileDir!""
 ) else (
     set "arguments=--app=!url!"
 )
-
 set "iconLocation=!browserPath!,0"
 set "iconPath="
 set /p "iconPath=Nhap duong dan file .ico (bo trong de dung icon mac dinh): "
