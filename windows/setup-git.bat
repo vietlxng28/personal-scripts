@@ -1,18 +1,13 @@
 @echo off
 chcp 65001 >nul
 echo ===^> AUTOMATED GIT ^& SSH KEY SETUP FOR WINDOWS ^<===
-set /p "GIT_NAME=Enter your Name (for Git config): "
-set /p "GIT_EMAIL=Enter your Email (for Git & SSH key): "
-if "%GIT_NAME%"=="" (
-    echo [Warning] Name cannot be empty! Aborting.
-    pause
-    exit /b 1
-)
-if "%GIT_EMAIL%"=="" (
-    echo [Warning] Email cannot be empty! Aborting.
-    pause
-    exit /b 1
-)
+set "GIT_NAME="
+set "GIT_EMAIL="
+set /p "GIT_NAME=Enter your Name (Press Enter for default 'Dev User'): "
+set /p "GIT_EMAIL=Enter your Email (Press Enter for default 'dev@example.local'): "
+if "%GIT_NAME%"=="" set "GIT_NAME=Dev User"
+if "%GIT_EMAIL%"=="" set "GIT_EMAIL=dev@example.local"
+echo [Info] Using Name: "%GIT_NAME%" ^| Email: "%GIT_EMAIL%"
 echo [1/5] Checking and installing Git...
 where git >nul 2>&1
 if %errorlevel% neq 0 (
