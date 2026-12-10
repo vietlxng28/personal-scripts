@@ -18,14 +18,6 @@ if [ -f "$GIT_DIR/MERGE_HEAD" ]; then
     echo "[LOI] Dang co mot tien trinh merge do dang. Vui long hoan tat hoac huy bo (git merge --abort) truoc."
     exit 1
 fi
-if [ -z "$(git config user.name)" ]; then
-    echo "==> Chua co user.name, thiet lap mac dinh: AnDanh"
-    git config user.name "AnDanh"
-fi
-if [ -z "$(git config user.email)" ]; then
-    echo "==> Chua co user.email, thiet lap mac dinh: an-danh@example.com"
-    git config user.email "an-danh@example.com"
-fi
 COMMIT_MSG="${1:-x: sync by script}"
 if [ -n "$(git status --porcelain)" ]; then
     echo "==> Phat hien thay doi cuc bo, dang tao commit: '$COMMIT_MSG'..."

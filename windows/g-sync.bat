@@ -25,18 +25,6 @@ if exist "%GIT_DIR%\MERGE_HEAD" (
     echo [LOI] Dang co mot tien trinh merge do dang. Vui long hoan tat hoac huy bo ^(git merge --abort^) truoc.
     exit /b 1
 )
-set "USER_NAME="
-for /f "delims=" %%i in ('git config user.name 2^>nul') do set "USER_NAME=%%i"
-if not defined USER_NAME (
-    echo ==^> Chua co user.name, thiet lap mac dinh: AnDanh
-    git config user.name "AnDanh"
-)
-set "USER_EMAIL="
-for /f "delims=" %%i in ('git config user.email 2^>nul') do set "USER_EMAIL=%%i"
-if not defined USER_EMAIL (
-    echo ==^> Chua co user.email, thiet lap mac dinh: an-danh@example.com
-    git config user.email "an-danh@example.com"
-)
 set "COMMIT_MSG=%~1"
 if not defined COMMIT_MSG set "COMMIT_MSG=chore: sync by script"
 set "HAS_CHANGES="
