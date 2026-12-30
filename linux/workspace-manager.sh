@@ -6,17 +6,17 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 CYAN='\033[0;36m'
 NC='\033[0m'
+require_root() {
+    if [ "$EUID" -ne 0 ]; then
+        echo -e "${YELLOW}[INFO] Dang tu dong yeu cau quyen quan tri (sudo)...${NC}"
+        exec sudo "$0" "$@"
+    fi
+}
+require_root "$@"
 CURRENT_USER="${SUDO_USER:-$USER}"
 USER_HOME=$(getent passwd "$CURRENT_USER" | cut -d: -f6)
 USER_UID=$(id -u "$CURRENT_USER")
 USER_GID=$(id -g "$CURRENT_USER")
-require_root() {
-    if [ "$EUID" -ne 0 ]; then
-        echo -e "${RED}[LOI] Script can quyen quan tri (sudo) de thao tac mount va sua /etc/fstab.${NC}"
-        echo -e "Vui long chay lai bang: ${CYAN}sudo $0${NC}"
-        exit 1
-    fi
-}
 backup_fstab() {
     local backup_file="/etc/fstab.bak.$(date +%Y%m%d_%H%M%S)"
     cp /etc/fstab "$backup_file"
@@ -290,7 +290,6 @@ remove_workspace() {
     read -rp "Nhan Enter de quay lai menu..." _
 }
 main_menu() {
-    require_root
     while true; do
         clear
         echo -e "${CYAN}============================================================${NC}"
